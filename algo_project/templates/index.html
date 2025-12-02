@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Race Sorter - QuickSort Racing Game</title>
+    <meta name="description"
+        content="A racing game that demonstrates randomized quicksort algorithm and order statistics">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>🏁 Race Sorter 🏁</h1>
+            <p class="subtitle">Watch racers compete using Randomized QuickSort!</p>
+        </header>
+
+        <!-- Custom Racer Input Section -->
+        <div class="input-section">
+            <h3>Customize Your Racers</h3>
+            <div id="racerInputs" class="racer-inputs">
+                <!-- Initial 5 racer inputs -->
+                <div class="racer-input-row">
+                    <input type="text" class="racer-name-input" placeholder="Racer Name" value="Lightning McQueen">
+                    <input type="number" class="racer-speed-input" placeholder="Speed" min="1" max="100" value="85">
+                    <button class="remove-racer-btn" onclick="removeRacer(this)">✕</button>
+                </div>
+                <div class="racer-input-row">
+                    <input type="text" class="racer-name-input" placeholder="Racer Name" value="Speed Racer">
+                    <input type="number" class="racer-speed-input" placeholder="Speed" min="1" max="100" value="72">
+                    <button class="remove-racer-btn" onclick="removeRacer(this)">✕</button>
+                </div>
+                <div class="racer-input-row">
+                    <input type="text" class="racer-name-input" placeholder="Racer Name" value="Turbo Tim">
+                    <input type="number" class="racer-speed-input" placeholder="Speed" min="1" max="100" value="90">
+                    <button class="remove-racer-btn" onclick="removeRacer(this)">✕</button>
+                </div>
+                <div class="racer-input-row">
+                    <input type="text" class="racer-name-input" placeholder="Racer Name" value="Flash Gordon">
+                    <input type="number" class="racer-speed-input" placeholder="Speed" min="1" max="100" value="65">
+                    <button class="remove-racer-btn" onclick="removeRacer(this)">✕</button>
+                </div>
+                <div class="racer-input-row">
+                    <input type="text" class="racer-name-input" placeholder="Racer Name" value="Rocket Rachel">
+                    <input type="number" class="racer-speed-input" placeholder="Speed" min="1" max="100" value="78">
+                    <button class="remove-racer-btn" onclick="removeRacer(this)">✕</button>
+                </div>
+            </div>
+            <div class="input-controls">
+                <button id="addRacerBtn" class="add-racer-btn">+ Add Racer</button>
+                <button id="randomBtn" class="random-btn">🎲 Random Racers</button>
+            </div>
+        </div>
+
+        <div class="game-controls">
+            <button id="startRaceBtn" class="start-btn">Start Race</button>
+        </div>
+
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Starting race...</p>
+        </div>
+
+        <div id="results" class="results-container hidden">
+            <!-- Original Racers Section -->
+            <section class="race-section">
+                <h2>🎯 Starting Lineup</h2>
+                <p class="section-description">Random order of racers before the race</p>
+                <div id="originalRacers" class="racers-grid"></div>
+            </section>
+
+            <!-- Median Racer Section -->
+            <section class="race-section median-section">
+                <h2>📊 Median Racer</h2>
+                <p class="section-description">The middle performer (Order Statistic)</p>
+                <div id="medianRacer" class="median-container"></div>
+            </section>
+
+            <!-- Sorted Results Section -->
+            <section class="race-section">
+                <h2>🏆 Race Results</h2>
+                <p class="section-description">Sorted by speed using Randomized QuickSort</p>
+                <div id="sortedRacersDiv" class="racers-grid"></div>
+            </section>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
